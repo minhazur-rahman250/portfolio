@@ -1,0 +1,363 @@
+/* Every section takes the colours of the thing it shows. The dots cross the edges between them. */
+:root {
+  --ink: #14202a;
+  --sub: #40505c;
+  --font: 'Mona Sans Variable', system-ui, sans-serif;
+  color-scheme: light;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  font: 400 1.125rem/1.6 var(--font);
+  color: var(--ink);
+  background: #dfe5ea;
+}
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-weight: 800;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+h1 {
+  font-size: clamp(3rem, 7.6vw, 7rem);
+  font-stretch: 82%;
+  letter-spacing: -0.025em;
+}
+h2 {
+  font-size: clamp(2.7rem, 6.6vw, 5.8rem);
+  font-stretch: 82%;
+  letter-spacing: -0.02em;
+}
+h3 {
+  font-size: 1.35rem;
+  line-height: 1.2;
+  font-weight: 700;
+}
+p {
+  margin: 0;
+  max-width: 56ch;
+}
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: 2px;
+}
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+.wrap {
+  width: min(1280px, 100% - 3rem);
+  margin-inline: auto;
+}
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+  border-radius: 3px;
+}
+.skip {
+  position: absolute;
+  left: -999px;
+  z-index: 20;
+}
+.skip:focus {
+  left: 1rem;
+  top: 1rem;
+  background: #fff;
+  color: #000;
+  padding: 0.7rem 1.1rem;
+}
+#dots {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 5;
+  pointer-events: none;
+}
+header {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 6;
+}
+header .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.2rem 2rem;
+  padding: 1.2rem 0;
+}
+header a {
+  text-decoration: none;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  font-weight: 600;
+}
+header a:hover {
+  text-decoration: underline;
+}
+header nav {
+  display: flex;
+  gap: 1.5rem;
+  white-space: nowrap;
+}
+.pause[hidden] {
+  display: none;
+}
+.pause svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+.scene {
+  background: var(--bg);
+  color: var(--ink);
+}
+.scene .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: 4rem;
+  align-items: center;
+  min-height: 100svh;
+  padding: 6rem 0;
+}
+.slot {
+  height: min(78svh, 620px);
+  position: relative;
+}
+.slot img {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  max-height: 100%;
+  border-radius: 10px;
+  transition: opacity 0.4s;
+}
+.dots-on .slot img {
+  opacity: 0;
+}
+.say {
+  display: grid;
+  gap: 1.4rem;
+  position: relative;
+  z-index: 6;
+}
+.lede {
+  font-size: clamp(1.2rem, 1.7vw, 1.42rem);
+  line-height: 1.45;
+  color: var(--sub);
+}
+.points {
+  display: grid;
+  gap: 0.55rem;
+}
+.points li {
+  padding-left: 1.5rem;
+  position: relative;
+}
+.points li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 0.5em;
+  height: 0.5em;
+  border-radius: 50%;
+  background: var(--dot);
+}
+.stack {
+  font-weight: 650;
+}
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+.btn {
+  min-height: 50px;
+  padding: 0.6rem 1.5rem;
+  border-radius: 99px;
+  border: 2px solid var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.btn.main {
+  background: var(--ink);
+  color: var(--bg);
+}
+.btn:hover {
+  background: var(--ink);
+  color: var(--bg);
+}
+.btn.main:hover {
+  background: transparent;
+  color: var(--ink);
+}
+.peek {
+  border-radius: 10px;
+  overflow: hidden;
+  max-width: 440px;
+  border: 1px solid color-mix(in srgb, var(--ink) 25%, transparent);
+}
+.peek img {
+  width: 100%;
+}
+.hero {
+  --bg: #dfe5ea;
+  --sub: #40505c;
+  --dot: #14202a;
+}
+.leaf-atlas {
+  --bg: #0d3521;
+  --ink: #f1fbe6;
+  --sub: #cbe5bd;
+  --dot: #f0803c;
+}
+.shumari {
+  --bg: #eceef9;
+  --ink: #1a2358;
+  --sub: #444c7c;
+  --dot: #4552ab;
+}
+.shakkhi {
+  --bg: #2b1055;
+  --ink: #fff;
+  --sub: #dccff5;
+  --dot: #b48cff;
+}
+.briefs {
+  --bg: #f3c94b;
+  --ink: #1f2a33;
+  --sub: #3d3a24;
+  --dot: #b32f2f;
+}
+.end {
+  --bg: #dfe5ea;
+  --sub: #40505c;
+}
+.scale {
+  font-size: 1rem;
+  color: var(--sub);
+  max-width: 44ch;
+}
+.clients {
+  display: grid;
+  gap: 0;
+}
+.clients li {
+  border-top: 2px solid var(--ink);
+  padding: 0.9rem 0 1.1rem;
+  display: grid;
+  gap: 0.15rem;
+}
+.clients li a {
+  font-weight: 700;
+}
+.plain {
+  background: #fff;
+  color: var(--ink);
+  position: relative;
+}
+.plain .wrap {
+  padding: 6rem 0;
+  display: grid;
+  gap: 2.2rem;
+}
+.plain h2 {
+  font-size: clamp(2.2rem, 4.4vw, 3.8rem);
+}
+.used {
+  border-collapse: collapse;
+  width: 100%;
+}
+.used th,
+.used td {
+  text-align: left;
+  border-top: 1px solid #c4ced6;
+  padding: 0.85rem 1rem 0.85rem 0;
+  vertical-align: top;
+}
+.used th {
+  font-weight: 700;
+  font-size: 1.25rem;
+  width: 32%;
+}
+.more {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 2rem;
+}
+.more a {
+  font-weight: 700;
+  font-size: 1.25rem;
+}
+.pause {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 8;
+  font: 600 0.95rem var(--font);
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  background: #14202a;
+  color: #fff;
+  cursor: pointer;
+}
+.pause:focus-visible {
+  outline-color: #fff;
+  box-shadow: 0 0 0 7px #14202a;
+}
+@media (max-width: 860px) {
+  header nav {
+    gap: 1.1rem;
+    font-size: 1rem;
+  }
+  .scene .wrap {
+    grid-template-columns: 1fr;
+    gap: 1.6rem;
+    padding: 5.5rem 0 4rem;
+    min-height: 0;
+  }
+  .scene .slot {
+    order: -1;
+    height: min(52svh, 400px);
+  }
+  .scene.briefs .wrap,
+  .scene.leaf-atlas .wrap,
+  .scene.shumari .wrap,
+  .scene.shakkhi .wrap {
+    padding-top: 3rem;
+  }
+  .used th {
+    width: 40%;
+    font-size: 1.1rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

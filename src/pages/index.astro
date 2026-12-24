@@ -1,0 +1,204 @@
+---
+import '@fontsource-variable/mona-sans/standard.css';
+import '../styles/global.css';
+import { briefs, more, scenes, used } from '../data/work';
+const base = import.meta.env.BASE_URL.replace(/\/$/, ''),
+  gh = 'https://github.com/minhazur-rahman250';
+const title = 'Md Minhazur Rahman, software engineer',
+  description =
+    'Software engineer working in TypeScript, NestJS, PostgreSQL and Go. Projects on plant health, the Bangladesh census and voting rights, drawn with 16,516 dots.';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={new URL(`${base}/`, Astro.site)} />
+    <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
+    <meta name="theme-color" content="#dfe5ea" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL(`${base}/og.png`, Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href={`${base}/dots/portrait.bin`} as="fetch" crossorigin="anonymous" />
+  </head>
+  <body>
+    <a class="skip" href="#main">
+      Skip to content
+    </a>
+    <header>
+      <div class="wrap">
+        <a href="#top">Minhazur Rahman</a>
+        <nav aria-label="Main">
+          <a href="#leaf-atlas">Projects</a>
+          <a href="#clients">Client work</a>
+          <a href="#tools">Tools</a>
+          <a href={gh}>GitHub</a>
+        </nav>
+      </div>
+    </header>
+    <canvas id="dots" aria-hidden="true"></canvas>
+    <main id="main">
+      <section class="scene hero" id="top">
+        <div class="wrap">
+          <div class="say">
+            <h1>Md Minhazur Rahman</h1>
+            <p class="lede">
+              I am a software engineer. I start with the person who has the problem, then build the system that solves
+              it, from the database to the screen.
+            </p>
+            <div class="links">
+              <a class="btn main" href="#leaf-atlas">
+                See the projects
+              </a>
+              <a class="btn" href={gh}>
+                GitHub profile
+              </a>
+            </div>
+            <p class="scale">
+              This page is drawn with 16,516 dots. Each one stands for 10,000 people counted in the 2022 census of
+              Bangladesh.
+            </p>
+          </div>
+          <div class="slot" data-dots="portrait">
+            <img
+              src={`${base}/portrait.webp`}
+              width="460"
+              height="460"
+              alt="Md Minhazur Rahman in a light green shirt"
+              fetchpriority="high"
+            />
+          </div>
+        </div>
+      </section>
+      {scenes.map((s) => (
+        <section class={`scene ${s.id}`} id={s.id}>
+          <div class="wrap">
+            <div class="say">
+              <h2>{s.title}</h2>
+              <p class="lede">{s.lede}</p>
+              <ul class="points">
+                {s.points.map((p) => (
+                  <li>{p}</li>
+                ))}
+              </ul>
+              <p class="stack">{s.stack}</p>
+              <div class="links">
+                {s.live && (
+                  <a class="btn main" href={s.live}>
+                    Open {s.title}
+                  </a>
+                )}
+                <a class={`btn ${s.live ? '' : 'main'}`} href={s.code}>
+                  Read the code
+                </a>
+              </div>
+              <a class="peek" href={s.live ?? s.code}>
+                <img src={`${base}/work/${s.image}.webp`} width="1100" height="770" alt={s.alt} loading="lazy" />
+              </a>
+            </div>
+            <div class="slot" data-dots={s.dots}></div>
+          </div>
+        </section>
+      ))}
+      <section class="scene briefs" id="clients">
+        <div class="wrap">
+          <div class="say">
+            <h2>Client problems, solved end to end</h2>
+            <p class="lede">
+              Four practice briefs from forward deployed engineering training. The companies are invented. The working
+              systems are real, with tests and design documents.
+            </p>
+            <ul class="clients">
+              {briefs.map((b) => (
+                <li>
+                  <h3>{b.problem}</h3>
+                  <p>{b.built}.</p>
+                  <a href={b.url}>{b.client}: read the code</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div class="slot" data-dots="calendar"></div>
+        </div>
+      </section>
+      <section class="plain" id="tools">
+        <div class="wrap">
+          <h2>What I use, and where</h2>
+          <table class="used">
+            <thead>
+              <tr>
+                <th scope="col">Tool</th>
+                <th scope="col">Used in</th>
+              </tr>
+            </thead>
+            <tbody>
+              {used.map(([t, where]) => (
+                <tr>
+                  <th scope="row">{t}</th>
+                  <td>{where.join(', ')}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <h3>More projects</h3>
+          <ul class="more">
+            {more.map((m) => (
+              <li>
+                <a href={m.url}>{m.name}</a>
+                <p>{m.what}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+      <section class="scene end" id="contact">
+        <div class="wrap">
+          <div class="say">
+            <h2>Bring me a problem</h2>
+            <p class="lede">Tell me who has it and what it costs them. We can start from there.</p>
+            <div class="links">
+              <a class="btn main" href={gh}>
+                Find me on GitHub
+              </a>
+            </div>
+            <p class="scale">
+              The code for this page is <a href={`${gh}/portfolio`}>open</a>. Census figures: Bangladesh Bureau of
+              Statistics.
+            </p>
+          </div>
+          <div class="slot" data-dots="portrait"></div>
+        </div>
+      </section>
+    </main>
+    <button class="pause" id="pause" type="button" aria-label="Pause motion" title="Pause motion" hidden>
+      <svg viewBox="0 0 16 16" aria-hidden="true">
+        <path d="M3 2h4v12H3zM9 2h4v12H9z" />
+      </svg>
+    </button>
+    <script>
+      import { start } from '../dots';
+      const button = document.querySelector<HTMLButtonElement>('#pause')!;
+      start(document.querySelector<HTMLCanvasElement>('#dots')!, import.meta.env.BASE_URL.replace(/\/$/, ''))
+        .then((dots) => {
+          if (!dots) return;
+          const show = () => {
+            const still = dots.isStill();
+            button.title = still ? 'Play motion' : 'Pause motion';
+            button.setAttribute('aria-label', button.title);
+            button.querySelector('path')!.setAttribute('d', still ? 'M4 2l10 6-10 6z' : 'M3 2h4v12H3zM9 2h4v12H9z');
+          };
+          button.hidden = false;
+          show();
+          button.addEventListener('click', () => {
+            dots.pause(!dots.isStill());
+            show();
+          });
+        })
+        .catch((e) => console.warn('The dots could not start; the photo stays.', e));
+    </script>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+dist
+.astro
+assets
+package-lock.json
+*.md
+*.yml
