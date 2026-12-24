@@ -100,7 +100,7 @@ export const used: [string, string[]][] = [
 export const more = [
   {
     name: 'NexifyStore',
-    what: 'A shop for buyers, sellers, suppliers and admins',
+    what: 'A shop for buyers, sellers, suppliers and admins, built by a team of four',
     url: `${gh}/NexifyStore-APWB-Backend`,
   },
   {
