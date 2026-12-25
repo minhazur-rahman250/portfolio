@@ -12,7 +12,7 @@ test('the dots take the shape of each scene', async ({ page }) => {
   await expect(page.locator('html')).toHaveClass(/dots-on/);
   const canvas = page.locator('#dots');
   await expect(canvas).toHaveAttribute('data-scene', 'portrait');
-  for (const [id, dots] of [...scenes.map((s) => [s.id, s.dots]), ['clients', 'calendar'], ['contact', 'portrait']]) {
+  for (const [id, dots] of [...scenes.map((s) => [s.id, s.dots]), ['clients', 'calendar'], ['contact', 'bangladesh']]) {
     await page
       .locator(`#${id} .slot`)
       .evaluate((e) => scrollTo(0, e.getBoundingClientRect().top + scrollY + e.clientHeight / 2 - innerHeight / 2));
@@ -41,7 +41,7 @@ test('shows the photo and all work without JavaScript', async ({ browser, baseUR
   for (const s of scenes) await expect(page.getByRole('heading', { name: s.title })).toBeVisible();
 });
 test('every picture has the same number of dots', () => {
-  for (const n of ['portrait', 'leaf', 'bangladesh', 'finger', 'calendar'])
+  for (const n of ['portrait', 'leaf', 'bangladesh', 'calendar'])
     expect(statSync(`public/dots/${n}.bin`).size).toBe(16516 * 8);
 });
 test('links to work are unique and secure', () => {

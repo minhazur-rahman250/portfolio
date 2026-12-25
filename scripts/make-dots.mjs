@@ -1,4 +1,4 @@
-// Turns five pictures into the same 16,516 dots. One dot stands for 10,000 people counted in the 2022 census.
+// Turns four pictures into the same 16,516 dots. One dot stands for 10,000 people counted in the 2022 census.
 // Output per picture: 8 bytes a dot (x and y as 16 bits, red, green, blue, spare). Run: npm run dots
 import { readFileSync, writeFileSync } from 'node:fs';
 import sharp from 'sharp';
@@ -172,31 +172,7 @@ const S = (inner, box = '0 0 400 400') => `<svg xmlns="http://www.w3.org/2000/sv
     ),
   );
 }
-// 4. The finger without its voting ink. The missing ink drifts beside it.
-{
-  const finger = S(
-      '<path fill="#d89d74" d="M96 400V138C96 76 128 34 178 34s82 42 82 104v262z"/><path fill="#c08058" d="M96 400V138C96 76 128 34 178 34c-32 18-46 60-46 108v258z"/><path fill="#fbe6d6" d="M128 142c0-50 18-78 50-78s50 28 50 78v28c0 12-20 19-50 19s-50-7-50-19z"/><path d="M118 272q60 17 118 0M120 290q56 16 114 0M122 368q54 15 112 0" stroke="#9c6240" stroke-width="5" fill="none"/>',
-    ),
-    ink = '<path fill="#fff" d="M204 104c16-5 36 2 60 8 6 40 4 74-2 102-20 6-34 6-50 2-12-32-16-76-8-112z"/>',
-    INK = 1500;
-  const [a, b] = await Promise.all([raster(finger, 800, 800), raster(S(ink), 800, 800)]);
-  const body = spread(COUNT - INK, 800, 800, (i) => a[i * 4 + 3] > 128 && b[i * 4 + 3] < 128).map(([x, y, i]) => ({
-    x: x / 800,
-    y: y / 800,
-    c: [a[i * 4], a[i * 4 + 1], a[i * 4 + 2]].map((v) => v + (rnd() - 0.5) * 20),
-  }));
-  const drops = Array.from({ length: INK }, () => {
-    const t = rnd() * Math.PI * 2,
-      r = Math.sqrt(rnd()) * (0.09 + rnd() * 0.09);
-    return {
-      x: 0.84 + Math.cos(t) * r * 0.7,
-      y: 0.36 + Math.sin(t) * r * 1.25,
-      c: hex(rnd() > 0.35 ? '#b48cff' : '#8a4df0'),
-    };
-  });
-  save('finger', [...body, ...drops]);
-}
-// 5. A leave calendar with the Friday and Saturday weekend, and three approved days.
+// 4. A leave calendar with the Friday and Saturday weekend, and three approved days.
 {
   const day = (c, r, fill) =>
     `<rect x="${22 + c * 52}" y="${104 + r * 56}" width="43" height="46" rx="7" fill="${fill}"/>`;

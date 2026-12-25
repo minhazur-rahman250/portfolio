@@ -28,37 +28,6 @@ export const scenes: Scene[] = [
     image: 'leaf-atlas',
     alt: 'Leaf Atlas home page with sixteen drawn leaves to choose from',
   },
-  {
-    id: 'shumari',
-    dots: 'bangladesh',
-    title: 'Shumari',
-    lede: 'The Bangladesh census in one application: official 2022 results for 64 districts, and tools for counting households offline.',
-    points: [
-      'The district figures add up to the official count: 165,158,616 people',
-      'PostgreSQL itself hides one district’s homes from another',
-      'English and Bangla, with a map, rankings and CSV export',
-    ],
-    stack: 'NestJS, React, PostgreSQL, Docker',
-    live: 'https://minhazur-rahman250.github.io/shumari-census/',
-    code: `${gh}/shumari-census`,
-    image: 'shumari',
-    alt: 'Shumari map of Bangladesh shaded by literacy rate',
-  },
-  {
-    id: 'shakkhi',
-    dots: 'finger',
-    title: 'Shakkhi',
-    lede: 'Voters in Bangladesh get ink on a finger. If someone was stopped from voting, this app turns their proof into a checked public report and a case file.',
-    points: [
-      'Nothing is published until two reviewers agree, and the database enforces it',
-      'Statements and evidence are encrypted and cannot be swapped unnoticed',
-      'Not online on purpose: real accusations need a responsible organisation first',
-    ],
-    stack: 'SvelteKit, PostgreSQL, AES-256-GCM',
-    code: `${gh}/voter-witness`,
-    image: 'shakkhi',
-    alt: 'Shakkhi home page asking: No ink on your finger?',
-  },
 ];
 export const briefs = [
   {
@@ -88,14 +57,14 @@ export const briefs = [
 ];
 /** Which tool was used where. Only things that can be checked in the linked code. */
 export const used: [string, string[]][] = [
-  ['TypeScript', ['Leaf Atlas', 'Shumari', 'Shakkhi', 'Client briefs', 'Learning platform', 'NexifyStore']],
-  ['PostgreSQL', ['Shumari', 'Shakkhi', 'Client briefs', 'Learning platform', 'NexifyStore']],
-  ['NestJS', ['Shumari', 'Client briefs', 'Learning platform', 'NexifyStore']],
-  ['React and Next.js', ['Shumari', 'Client briefs', 'NexifyStore']],
-  ['Svelte and Astro', ['Shakkhi', 'Leaf Atlas']],
+  ['TypeScript', ['Leaf Atlas', 'Client briefs', 'Learning platform', 'NexifyStore']],
+  ['PostgreSQL', ['Client briefs', 'Learning platform', 'NexifyStore', 'Notification service']],
+  ['NestJS', ['Client briefs', 'Learning platform', 'NexifyStore']],
+  ['React and Next.js', ['Client briefs', 'NexifyStore']],
+  ['Astro', ['Leaf Atlas']],
   ['Go', ['Notification service']],
-  ['Docker', ['Shumari', 'Shakkhi', 'Client briefs']],
-  ['Playwright', ['Leaf Atlas', 'Shumari', 'Shakkhi', 'Client briefs']],
+  ['Docker', ['Client briefs']],
+  ['Playwright', ['Leaf Atlas', 'Client briefs']],
 ];
 export const more = [
   {

@@ -232,18 +232,6 @@ header nav {
   --sub: #cbe5bd;
   --dot: #f0803c;
 }
-.shumari {
-  --bg: #eceef9;
-  --ink: #1a2358;
-  --sub: #444c7c;
-  --dot: #4552ab;
-}
-.shakkhi {
-  --bg: #2b1055;
-  --ink: #fff;
-  --sub: #dccff5;
-  --dot: #b48cff;
-}
 .briefs {
   --bg: #f3c94b;
   --ink: #1f2a33;
@@ -346,9 +334,7 @@ header nav {
     height: min(52svh, 400px);
   }
   .scene.briefs .wrap,
-  .scene.leaf-atlas .wrap,
-  .scene.shumari .wrap,
-  .scene.shakkhi .wrap {
+  .scene.leaf-atlas .wrap {
     padding-top: 3rem;
   }
   .used th {

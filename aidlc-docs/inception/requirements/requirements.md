@@ -12,7 +12,7 @@ A hiring manager gives a portfolio about a minute. They need to see who this is,
 | Contact details? | GitHub only. An email address is personal, so the owner decides. |
 
 ## Requirements
-- R1 The name, photo and three projects are clear without scrolling far or waiting.
+- R1 The name, photo and projects are clear without scrolling far or waiting.
 - R2 The content works without JavaScript, WebGL or motion.
 - R3 Motion can be paused.
 - R4 A project can be added by editing one data file.
