@@ -1,4 +1,4 @@
-// Turns four pictures into the same 16,516 dots. One dot stands for 10,000 people counted in the 2022 census.
+// Turns six pictures into the same 16,516 dots. One dot stands for 10,000 people counted in the 2022 census.
 // Output per picture: 8 bytes a dot (x and y as 16 bits, red, green, blue, spare). Run: npm run dots
 import { readFileSync, writeFileSync } from 'node:fs';
 import sharp from 'sharp';
@@ -186,6 +186,39 @@ const S = (inner, box = '0 0 400 400') => `<svg xmlns="http://www.w3.org/2000/sv
     await fromSvg(
       S(
         `<rect x="22" y="22" width="355" height="56" rx="9" fill="#b32f2f"/><rect x="82" y="6" width="18" height="38" rx="9" fill="#34434f"/><rect x="298" y="6" width="18" height="38" rx="9" fill="#34434f"/>${cells}<path d="M140 238l20 20 34-40M244 238" stroke="#fff" stroke-width="0" fill="none"/>`,
+      ),
+    ),
+  );
+}
+// 5. The jute bag of NexifyStore.
+{
+  const weave = Array.from({ length: 9 }, (_, i) => `M${82 - i * 3.5} ${166 + i * 25}H${318 + i * 3.5}`).join('');
+  save(
+    'bag',
+    await fromSvg(
+      S(
+        `<path d="M128 150C128 0 272 0 272 150" fill="none" stroke="#e2574a" stroke-width="22"/><path d="M82 142h236l34 244H48z" fill="#f2b22a"/><path d="${weave}" stroke="#b9741c" stroke-width="5"/><path d="M130 142l-22 244M180 142l-8 244M220 142l8 244M270 142l22 244" stroke="#b9741c" stroke-width="5"/><circle cx="200" cy="262" r="58" fill="#e2574a"/><path d="M200 306c-44-28-44-62 0-92 44 30 44 64 0 92z" fill="#fff1d6"/><path d="M200 306v-60" stroke="#e2574a" stroke-width="6"/>`,
+      ),
+    ),
+  );
+}
+// 6. An open book for the learning platform. Its lines are lessons, and the finished ones are ticked.
+{
+  const line = (x, y, w, c) => `<rect x="${x}" y="${y}" width="${w}" height="13" rx="6" fill="${c}"/>`;
+  const left = [0, 1, 2, 3].map((i) => {
+    const y = 128 + i * 48,
+      done = i < 3;
+    return (
+      `<circle cx="56" cy="${y + 7}" r="15" fill="${done ? '#127a49' : '#c9a08c'}"/>` +
+      line(82, y, 82 - (i % 2) * 18, '#7a3a34')
+    );
+  });
+  const right = [0, 1, 2, 3, 4, 5].map((i) => line(230, 122 + i * 31, i % 3 === 2 ? 84 : 128, '#7a3a34'));
+  save(
+    'book',
+    await fromSvg(
+      S(
+        `<path d="M8 84Q104 50 200 92Q296 50 392 84V350Q296 318 200 360Q104 318 8 350z" fill="#a92c20"/><path d="M26 82Q110 56 194 94V338Q110 304 26 328z" fill="#fffaf2"/><path d="M374 82Q290 56 206 94V338Q290 304 374 328z" fill="#ffe9cf"/>${left.join('')}${right.join('')}<path d="M330 60v96l-17-15-17 15V66z" fill="#22357f"/>`,
       ),
     ),
   );

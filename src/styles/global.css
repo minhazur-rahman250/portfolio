@@ -232,6 +232,18 @@ header nav {
   --sub: #cbe5bd;
   --dot: #f0803c;
 }
+.nexifystore {
+  --bg: #22357f;
+  --ink: #fff;
+  --sub: #d5dcf8;
+  --dot: #f2b22a;
+}
+.learning {
+  --bg: #f6d3c3;
+  --ink: #3b1218;
+  --sub: #6b3338;
+  --dot: #a92c20;
+}
 .briefs {
   --bg: #f3c94b;
   --ink: #1f2a33;
@@ -334,7 +346,9 @@ header nav {
     height: min(52svh, 400px);
   }
   .scene.briefs .wrap,
-  .scene.leaf-atlas .wrap {
+  .scene.leaf-atlas .wrap,
+  .scene.nexifystore .wrap,
+  .scene.learning .wrap {
     padding-top: 3rem;
   }
   .used th {

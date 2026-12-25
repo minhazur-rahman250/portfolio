@@ -8,8 +8,9 @@ export interface Scene {
   stack: string;
   live?: string;
   code: string;
-  image: string;
-  alt: string;
+  /** Left out when a project has no screen of its own. */
+  image?: string;
+  alt?: string;
 }
 export const scenes: Scene[] = [
   {
@@ -27,6 +28,34 @@ export const scenes: Scene[] = [
     code: `${gh}/leaf-atlas`,
     image: 'leaf-atlas',
     alt: 'Leaf Atlas home page with sixteen drawn leaves to choose from',
+  },
+  {
+    id: 'nexifystore',
+    dots: 'bag',
+    title: 'NexifyStore',
+    lede: 'A shop where every product says what it is made of and what to do with it after use. It started as a university project by a team of four. I came back to close its security holes and finish it.',
+    points: [
+      'Buyers, sellers, suppliers and an administrator, each with their own area',
+      'Two people cannot buy the same last piece, even in the same second',
+      'The tests try real attacks: forged sign-ins, changed prices, other people’s orders',
+    ],
+    stack: 'Next.js, NestJS, PostgreSQL, Docker',
+    code: `${gh}/NexifyStore-APWB-Frontend`,
+    image: 'nexifystore',
+    alt: 'NexifyStore shop page with drawn products on coloured tiles',
+  },
+  {
+    id: 'learning',
+    dots: 'book',
+    title: 'Learning platform',
+    lede: 'Teachers write courses, students take them, and two systems in two languages do the work together.',
+    points: [
+      'NestJS keeps the accounts, courses and progress of each student',
+      'A separate Go service makes PDF certificates and answers course search',
+      'If the Go service stops, students can still sign in and enrol',
+    ],
+    stack: 'NestJS, Go, PostgreSQL',
+    code: `${gh}/nextjs_-_golang-merge`,
   },
 ];
 export const briefs = [
@@ -63,23 +92,18 @@ export const used: [string, string[]][] = [
   ['React and Next.js', ['Client briefs', 'NexifyStore']],
   ['Astro', ['Leaf Atlas']],
   ['Go', ['Notification service']],
-  ['Docker', ['Client briefs']],
-  ['Playwright', ['Leaf Atlas', 'Client briefs']],
+  ['Docker', ['NexifyStore', 'Client briefs']],
+  ['Playwright', ['Leaf Atlas', 'NexifyStore', 'Client briefs']],
 ];
 export const more = [
   {
-    name: 'NexifyStore',
-    what: 'A shop for buyers, sellers, suppliers and admins, built by a team of four',
+    name: 'NexifyStore API',
+    what: 'The server behind the shop, with a table of what was unsafe and how it was fixed',
     url: `${gh}/NexifyStore-APWB-Backend`,
   },
   {
-    name: 'Learning platform',
-    what: 'Courses and teaching tools on NestJS and PostgreSQL',
-    url: `${gh}/nextjs_-_golang-merge`,
-  },
-  {
     name: 'Notification service',
-    what: 'A small Go service that other systems call',
+    what: 'The Go half of the learning platform',
     url: `${gh}/notification-service`,
   },
 ];

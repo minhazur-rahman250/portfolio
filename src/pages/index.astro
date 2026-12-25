@@ -96,9 +96,11 @@ const title = 'Md Minhazur Rahman, software engineer',
                   Read the code
                 </a>
               </div>
-              <a class="peek" href={s.live ?? s.code}>
-                <img src={`${base}/work/${s.image}.webp`} width="1100" height="770" alt={s.alt} loading="lazy" />
-              </a>
+              {s.image && (
+                <a class="peek" href={s.live ?? s.code}>
+                  <img src={`${base}/work/${s.image}.webp`} width="1100" height="770" alt={s.alt} loading="lazy" />
+                </a>
+              )}
             </div>
             <div class="slot" data-dots={s.dots}></div>
           </div>

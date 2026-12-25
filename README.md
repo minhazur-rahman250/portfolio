@@ -4,7 +4,7 @@
 
 ![Portrait of Md Minhazur Rahman made of coloured dots, beside his name](docs/home.png)
 
-The page is drawn with 16,516 dots. Each one stands for 10,000 people counted in the 2022 census of Bangladesh. As you scroll, the same dots leave one picture and form the next: a portrait, a sick leaf, a leave calendar, and the map of Bangladesh.
+The page is drawn with 16,516 dots. Each one stands for 10,000 people counted in the 2022 census of Bangladesh. As you scroll, the same dots leave one picture and form the next: a portrait, a sick leaf, a jute bag, an open book, a leave calendar, and the map of Bangladesh.
 
 ![The dots in flight between the portrait and the leaf](docs/flight.png)
 
@@ -12,7 +12,7 @@ On the map, each district gets its true share of the dots, so the crowding aroun
 
 ## How it works
 
-- `scripts/make-dots.mjs` turns four pictures into four files with the same number of dots.
+- `scripts/make-dots.mjs` turns six pictures into six files with the same number of dots.
 - `src/dots.ts` draws them in one WebGL2 call. The graphics card works out every flight path, so scrolling stays light. It uses no animation library.
 - Each scene has an empty slot in the page. The dots sit in it and fly to the next slot as you scroll.
 - `src/data/work.ts` holds all project text. Edit this file to add a project.

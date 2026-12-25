@@ -41,7 +41,7 @@ test('shows the photo and all work without JavaScript', async ({ browser, baseUR
   for (const s of scenes) await expect(page.getByRole('heading', { name: s.title })).toBeVisible();
 });
 test('every picture has the same number of dots', () => {
-  for (const n of ['portrait', 'leaf', 'bangladesh', 'calendar'])
+  for (const n of ['portrait', 'leaf', 'bag', 'book', 'bangladesh', 'calendar'])
     expect(statSync(`public/dots/${n}.bin`).size).toBe(16516 * 8);
 });
 test('links to work are unique and secure', () => {
