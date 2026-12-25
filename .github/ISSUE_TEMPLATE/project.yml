@@ -1,0 +1,20 @@
+name: Describe your problem
+description: Start a conversation about a project
+title: "Project: "
+body:
+  - type: markdown
+    attributes:
+      value: Anyone can read this page. Please leave out names, prices and other private details.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is the problem, and who has it?
+    validations: { required: true }
+  - type: textarea
+    id: today
+    attributes:
+      label: How is it handled today?
+  - type: input
+    id: when
+    attributes:
+      label: When do you need it?

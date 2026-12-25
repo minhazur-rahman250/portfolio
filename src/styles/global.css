@@ -285,6 +285,46 @@ header nav {
 .plain h2 {
   font-size: clamp(2.2rem, 4.4vw, 3.8rem);
 }
+.tinted {
+  background: #eef2f5;
+}
+.offers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  gap: 2.4rem 4rem;
+}
+.offers li {
+  display: grid;
+  gap: 0.5rem;
+  align-content: start;
+}
+.offers a {
+  font-weight: 700;
+  justify-self: start;
+}
+.plain .how {
+  margin-top: 2.6rem;
+}
+.steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+.steps li {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr) minmax(0, 2fr);
+  gap: 0.3rem 1.5rem;
+  border-top: 1px solid #c4ced6;
+  padding: 1.1rem 0;
+}
+.steps li::before {
+  content: counter(step);
+  font-size: 1.35rem;
+  line-height: 1.2;
+  font-weight: 800;
+}
 .used {
   border-collapse: collapse;
   width: 100%;
@@ -350,6 +390,13 @@ header nav {
   .scene.nexifystore .wrap,
   .scene.learning .wrap {
     padding-top: 3rem;
+  }
+  .steps li {
+    grid-template-columns: 1.5rem minmax(0, 1fr);
+    column-gap: 0.8rem;
+  }
+  .steps p {
+    grid-column: 2;
   }
   .used th {
     width: 40%;

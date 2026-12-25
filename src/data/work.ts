@@ -80,10 +80,48 @@ export const briefs = [
   {
     client: 'Acme Furniture',
     problem: 'Prices changed after customers saw them',
-    built: 'Quotation versions that lock when sent, and approval above ৳1,00,000',
+    built: 'Quotation versions that lock when sent, and manager approval above BDT 100,000',
     url: `${gh}/fde-project-bs23/tree/crm-project/module-3-quotations`,
   },
 ];
+/** What a client can ask for. Each one points to work that shows it. */
+export const offers = [
+  {
+    name: 'Replace paper and spreadsheets',
+    what: 'Requests, approvals, customer lists and quotations in one system, where each person sees only what they should.',
+    proof: 'See the leave system',
+    url: `${gh}/fde-project-bs23/blob/hr-project/README.md`,
+  },
+  {
+    name: 'Shops and APIs that stay correct',
+    what: 'Orders, stock and prices that stay right when many people use them at the same moment.',
+    proof: 'See the shop API',
+    url: `${gh}/NexifyStore-APWB-Backend#readme`,
+  },
+  {
+    name: 'Make an existing system safe',
+    what: 'I look for open doors in the code, close them, and add tests so they stay closed.',
+    proof: 'See what was unsafe in NexifyStore, and the fixes',
+    url: `${gh}/NexifyStore-APWB-Backend/blob/main/README.md#security`,
+  },
+  {
+    name: 'Websites for slow phones',
+    what: 'Public information that opens on weak signal and can be used with a keyboard or a screen reader.',
+    proof: 'See how Leaf Atlas is built',
+    url: `${gh}/leaf-atlas#readme`,
+  },
+];
+export const steps = [
+  [
+    'Agree on the problem',
+    'I write down who has it, the rules and what finished means. You approve it before I write code.',
+  ],
+  ['Show it working', 'You get something to click early, and we correct it while changes are still cheap.'],
+  ['Test what could cost you', 'Every business rule gets a test, including the ways a person could break or cheat it.'],
+  ['Hand it over', 'You get the code, the instructions to run it, and the reason behind each main decision.'],
+];
+/** Opens a new public message on GitHub. Replace with an email address when there is one to publish. */
+export const contact = `${gh}/portfolio/issues/new?template=project.yml`;
 /** Which tool was used where. Only things that can be checked in the linked code. */
 export const used: [string, string[]][] = [
   ['TypeScript', ['Leaf Atlas', 'Client briefs', 'Learning platform', 'NexifyStore']],

@@ -1,7 +1,7 @@
 import { expect, test } from 'playwright/test';
 import { AxeBuilder } from '@axe-core/playwright';
 import { statSync } from 'node:fs';
-import { briefs, more, scenes } from '../src/data/work';
+import { briefs, contact, more, offers, scenes } from '../src/data/work';
 test('the dots take the shape of each scene', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(String(e)));
@@ -40,6 +40,13 @@ test('shows the photo and all work without JavaScript', async ({ browser, baseUR
   await expect(page.getByAltText(/Md Minhazur Rahman/)).toBeVisible();
   for (const s of scenes) await expect(page.getByRole('heading', { name: s.title })).toBeVisible();
 });
+test('a client can find the services and send a message', async ({ page }) => {
+  await page.goto('./');
+  await page.getByRole('link', { name: 'What I can build for you' }).click();
+  await expect(page.getByRole('heading', { name: 'What I can build for you' })).toBeInViewport();
+  for (const o of offers) await expect(page.getByRole('link', { name: o.proof })).toHaveAttribute('href', o.url);
+  await expect(page.getByRole('link', { name: 'Describe your problem' })).toHaveAttribute('href', contact);
+});
 test('every picture has the same number of dots', () => {
   for (const n of ['portrait', 'leaf', 'bag', 'book', 'bangladesh', 'calendar'])
     expect(statSync(`public/dots/${n}.bin`).size).toBe(16516 * 8);
@@ -49,6 +56,8 @@ test('links to work are unique and secure', () => {
     ...scenes.flatMap((s) => [s.live, s.code]),
     ...briefs.map((b) => b.url),
     ...more.map((m) => m.url),
+    ...offers.map((o) => o.url),
+    contact,
   ].filter(Boolean) as string[];
   expect(new Set(urls).size).toBe(urls.length);
   for (const u of urls) expect(u).toMatch(/^https:/);

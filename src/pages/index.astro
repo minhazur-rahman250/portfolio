@@ -1,12 +1,12 @@
 ---
 import '@fontsource-variable/mona-sans/standard.css';
 import '../styles/global.css';
-import { briefs, more, scenes, used } from '../data/work';
+import { briefs, contact, more, offers, scenes, steps, used } from '../data/work';
 const base = import.meta.env.BASE_URL.replace(/\/$/, ''),
   gh = 'https://github.com/minhazur-rahman250';
-const title = 'Md Minhazur Rahman, software engineer',
+const title = 'Md Minhazur Rahman, full-stack software engineer',
   description =
-    'Software engineer working in TypeScript, NestJS, PostgreSQL and Go. Projects on plant health, online shopping and learning, drawn with 16,516 dots.';
+    'Full-stack software engineer in Bangladesh, open to clients in any country. Business systems, online shops and APIs in TypeScript, NestJS, React, PostgreSQL and Go.';
 ---
 
 <!doctype html>
@@ -34,9 +34,9 @@ const title = 'Md Minhazur Rahman, software engineer',
         <a href="#top">Minhazur Rahman</a>
         <nav aria-label="Main">
           <a href="#leaf-atlas">Projects</a>
-          <a href="#clients">Client work</a>
+          <a href="#services">Services</a>
           <a href="#tools">Tools</a>
-          <a href={gh}>GitHub</a>
+          <a href="#contact">Contact</a>
         </nav>
       </div>
     </header>
@@ -47,15 +47,15 @@ const title = 'Md Minhazur Rahman, software engineer',
           <div class="say">
             <h1>Md Minhazur Rahman</h1>
             <p class="lede">
-              I am a software engineer. I start with the person who has the problem, then build the system that solves
-              it, from the database to the screen.
+              I am a full-stack software engineer in Bangladesh, open to clients in any country. I start with the
+              person who has the problem, then build the system that solves it, from the database to the screen.
             </p>
             <div class="links">
               <a class="btn main" href="#leaf-atlas">
                 See the projects
               </a>
-              <a class="btn" href={gh}>
-                GitHub profile
+              <a class="btn" href="#services">
+                What I can build for you
               </a>
             </div>
             <p class="scale">
@@ -127,7 +127,30 @@ const title = 'Md Minhazur Rahman, software engineer',
           <div class="slot" data-dots="calendar"></div>
         </div>
       </section>
-      <section class="plain" id="tools">
+      <section class="plain" id="services">
+        <div class="wrap">
+          <h2>What I can build for you</h2>
+          <ul class="offers">
+            {offers.map((o) => (
+              <li>
+                <h3>{o.name}</h3>
+                <p>{o.what}</p>
+                <a href={o.url}>{o.proof}</a>
+              </li>
+            ))}
+          </ul>
+          <h2 class="how">How we would work</h2>
+          <ol class="steps">
+            {steps.map(([name, what]) => (
+              <li>
+                <h3>{name}</h3>
+                <p>{what}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+      <section class="plain tinted" id="tools">
         <div class="wrap">
           <h2>What I use, and where</h2>
           <table class="used">
@@ -161,12 +184,22 @@ const title = 'Md Minhazur Rahman, software engineer',
         <div class="wrap">
           <div class="say">
             <h2>Bring me a problem</h2>
-            <p class="lede">Tell me who has it and what it costs them. We can start from there.</p>
+            <p class="lede">
+              Tell me who has it and what it costs them. I will answer with questions first, then a plan. I work in
+              English and Bangla, from Bangladesh (UTC+6).
+            </p>
             <div class="links">
-              <a class="btn main" href={gh}>
-                Find me on GitHub
+              <a class="btn main" href={contact}>
+                Describe your problem
+              </a>
+              <a class="btn" href={gh}>
+                GitHub profile
               </a>
             </div>
+            <p class="scale">
+              The message opens on GitHub, where anyone can read it. Please leave out private details; we can move them
+              somewhere private.
+            </p>
             <p class="scale">
               The code for this page is <a href={`${gh}/portfolio`}>open</a>. On this map, every district has its true
               share of the dots. Census figures: Bangladesh Bureau of Statistics.
